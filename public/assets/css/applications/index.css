@@ -1,0 +1,557 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #28558b;
+    --primary-dark: #1d416e;
+    --text-primary: #26364b;
+    --text-secondary: #8290a2;
+    --background: #edf2f8;
+    --surface: rgba(255, 255, 255, 0.78);
+    --border: rgba(66, 91, 123, 0.10);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-primary);
+    background: var(--background);
+}
+
+button {
+    font: inherit;
+}
+
+.desktop {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0 7%;
+    background:
+        radial-gradient(ellipse at 12% 15%, rgba(183, 207, 235, 0.50), transparent 36%),
+        radial-gradient(ellipse at 90% 80%, rgba(205, 218, 238, 0.55), transparent 34%),
+        linear-gradient(135deg, #f5f7fb 0%, #eaf0f7 52%, #eef2f8 100%);
+}
+
+/* Background Decoration */
+
+.background-decoration {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(2px);
+}
+
+.decoration-one {
+    width: 380px;
+    height: 380px;
+    top: 20%;
+    right: -180px;
+    background: rgba(255, 255, 255, 0.36);
+}
+
+.decoration-two {
+    width: 280px;
+    height: 280px;
+    bottom: -130px;
+    left: 12%;
+    background: rgba(198, 215, 238, 0.28);
+}
+
+/* Header */
+
+.desktop-header {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(67, 91, 122, 0.10);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-logo {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: linear-gradient(145deg, #376da8, #1e426f);
+    border-radius: 12px;
+    box-shadow: 0 5px 13px rgba(35, 75, 122, 0.20);
+}
+
+.brand-logo svg {
+    width: 32px;
+    height: 32px;
+}
+
+.brand-text h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #273d58;
+}
+
+.brand-text h1 span {
+    color: #4d79a9;
+}
+
+.brand-text p {
+    margin-top: 4px;
+    font-size: 10px;
+    letter-spacing: 0.4px;
+    color: #8998aa;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: #738398;
+}
+
+.status-indicator {
+    width: 7px;
+    height: 7px;
+    background: #42ad82;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(66, 173, 130, 0.12);
+}
+
+.header-divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(66, 91, 123, 0.14);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-avatar {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: linear-gradient(145deg, #7598bd, #46698e);
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.user-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: #35465c;
+}
+
+.user-email {
+    font-size: 10px;
+    color: #8997a8;
+}
+
+.logout-button {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    margin-left: 5px;
+    color: #8290a2;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.logout-button svg {
+    width: 17px;
+    height: 17px;
+}
+
+.logout-button:hover {
+    color: #c05252;
+    background: #fff0f0;
+}
+
+/* Main Content */
+
+.launcher-content {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 65px 0;
+}
+
+.welcome-section {
+    margin-bottom: 55px;
+}
+
+.welcome-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #6687ab;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.welcome-line {
+    width: 24px;
+    height: 2px;
+    background: #7297bf;
+    border-radius: 5px;
+}
+
+.welcome-section h2 {
+    margin-top: 17px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(27px, 3vw, 36px);
+    font-weight: 600;
+    letter-spacing: -1.2px;
+    color: #2b3d54;
+}
+
+.welcome-section h2 span {
+    color: #547da9;
+}
+
+.welcome-section p {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #8492a5;
+}
+
+/* Applications */
+
+.applications-section {
+    width: 100%;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.section-header h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #34475f;
+}
+
+.section-header p {
+    margin-top: 5px;
+    font-size: 11px;
+    color: #8b99aa;
+}
+
+.application-count {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    color: #71849b;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+.count-dot {
+    width: 6px;
+    height: 6px;
+    background: #648cb7;
+    border-radius: 50%;
+}
+
+.applications-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.application-item {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 12px;
+    background: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 17px;
+    box-shadow:
+        0 5px 18px rgba(47, 69, 99, 0.045),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.application-item:hover {
+    transform: translateY(-5px);
+    background: #fff;
+    box-shadow: 0 14px 30px rgba(47, 69, 99, 0.10);
+}
+
+.application-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 17px;
+    border-radius: 18px;
+    transition: transform 0.25s ease;
+}
+
+.application-item:hover .application-icon {
+    transform: scale(1.07);
+}
+
+.application-icon svg {
+    width: 43px;
+    height: 43px;
+}
+
+.icon-pusaka {
+    color: #35689f;
+    background: linear-gradient(145deg, #e3effc, #d1e3f7);
+}
+
+.icon-hrm {
+    color: #38836d;
+    background: linear-gradient(145deg, #e0f3ec, #cce9dd);
+}
+
+.icon-tarbiyah {
+    color: #8065a8;
+    background: linear-gradient(145deg, #eee8f8, #e1d7f1);
+}
+
+.icon-pengasuhan {
+    color: #a47a40;
+    background: linear-gradient(145deg, #f8efdf, #f0e2c8);
+}
+
+.application-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #3a4b61;
+}
+
+.application-description {
+    margin-top: 6px;
+    font-size: 10px;
+    color: #91a0b1;
+    text-align: center;
+}
+
+/* Information Panel */
+
+.information-panel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-height: 90px;
+    margin-top: 35px;
+    padding: 20px 25px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.48);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 14px;
+}
+
+.information-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: #6689b0;
+    background: #e4edf7;
+    border-radius: 11px;
+}
+
+.information-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.information-text h4 {
+    font-size: 12px;
+    font-weight: 700;
+    color: #455b75;
+}
+
+.information-text p {
+    margin-top: 5px;
+    font-size: 10px;
+    line-height: 1.6;
+    color: #8b9aad;
+}
+
+.information-decoration {
+    display: flex;
+    gap: 7px;
+    margin-left: auto;
+    padding-right: 10px;
+}
+
+.information-decoration span {
+    width: 7px;
+    height: 7px;
+    background: #a9bfd8;
+    border-radius: 50%;
+}
+
+.information-decoration span:nth-child(2) {
+    opacity: 0.6;
+}
+
+.information-decoration span:nth-child(3) {
+    opacity: 0.3;
+}
+
+/* Footer */
+
+.desktop-footer {
+    min-height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(67, 91, 122, 0.09);
+    color: #9aa7b6;
+    font-size: 10px;
+    letter-spacing: 0.2px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .desktop {
+        padding: 0 5%;
+    }
+
+    .applications-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .launcher-content {
+        padding: 55px 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .desktop-header {
+        min-height: 80px;
+    }
+
+    .brand-logo {
+        width: 38px;
+        height: 38px;
+    }
+
+    .brand-text h1 {
+        font-size: 13px;
+    }
+
+    .brand-text p {
+        font-size: 9px;
+    }
+
+    .system-status,
+    .header-divider,
+    .user-info {
+        display: none;
+    }
+
+    .header-right {
+        gap: 10px;
+    }
+
+    .welcome-section {
+        margin-bottom: 40px;
+    }
+
+    .welcome-section h2 {
+        font-size: 26px;
+        line-height: 1.4;
+    }
+
+    .applications-grid {
+        gap: 12px;
+    }
+
+    .application-item {
+        min-height: 165px;
+        padding: 20px 8px;
+    }
+
+    .application-icon {
+        width: 57px;
+        height: 57px;
+    }
+
+    .application-icon svg {
+        width: 38px;
+        height: 38px;
+    }
+
+    .application-description {
+        font-size: 9px;
+    }
+
+    .information-panel {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .information-decoration {
+        display: none;
+    }
+
+    .desktop-footer {
+        font-size: 9px;
+    }
+}
