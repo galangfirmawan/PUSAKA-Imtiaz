@@ -20,6 +20,8 @@ class LoginController extends Controller
             'password' => ['required'],
         ]);
 
+        $credentials['status'] = 'active';
+
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
@@ -27,7 +29,7 @@ class LoginController extends Controller
         }
 
         return back()->withErrors([
-            'email' => 'Email atau password yang kamu masukkan salah.',
+            'email' => 'Email, password, atau status akun tidak valid.',
         ])->onlyInput('email');
     }
 

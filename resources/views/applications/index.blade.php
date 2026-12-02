@@ -110,7 +110,7 @@
                 <div class="applications-grid">
 
                     {{-- PUSAKA --}}
-                    <button type="button" class="application-item">
+                    <a href="{{ route('dashboard') }}" class="application-item">
                         <div class="application-icon icon-pusaka">
                             <svg viewBox="0 0 48 48" fill="none">
                                 <rect x="9" y="9" width="30" height="30" rx="8" stroke="currentColor"
@@ -122,7 +122,7 @@
 
                         <span class="application-name">PUSAKA</span>
                         <span class="application-description">Master Data Management</span>
-                    </button>
+                    </a>
 
                     {{-- HRM --}}
                     <button type="button" class="application-item">

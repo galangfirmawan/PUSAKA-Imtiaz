@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
 :root {
     --primary: #28558b;
     --primary-dark: #1d416e;
@@ -18,12 +16,13 @@
 
 body {
     min-height: 100vh;
-    font-family: 'DM Sans', sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     color: var(--text-primary);
     background: var(--background);
 }
 
-button {
+button,
+a {
     font: inherit;
 }
 
@@ -100,7 +99,7 @@ button {
 }
 
 .brand-text h1 {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 16px;
     font-weight: 800;
     letter-spacing: 1px;
@@ -122,6 +121,24 @@ button {
     display: flex;
     align-items: center;
     gap: 22px;
+}
+
+.date-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.date-day {
+    font-size: 11px;
+    font-weight: 700;
+    color: #455b75;
+}
+
+.date-full {
+    font-size: 10px;
+    color: #8997a8;
 }
 
 .system-status {
@@ -241,7 +258,7 @@ button {
 
 .welcome-section h2 {
     margin-top: 17px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: clamp(27px, 3vw, 36px);
     font-weight: 600;
     letter-spacing: -1.2px;
@@ -273,7 +290,7 @@ button {
 }
 
 .section-header h3 {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 17px;
     font-weight: 700;
     color: #34475f;
@@ -317,6 +334,9 @@ button {
     align-items: center;
     justify-content: center;
     padding: 25px 12px;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
     background: var(--surface);
     border: 1px solid rgba(255, 255, 255, 0.85);
     border-radius: 17px;
@@ -327,10 +347,24 @@ button {
     transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
+.application-item,
+.application-item:hover,
+.application-item:focus,
+.application-item:active,
+.application-item:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
 .application-item:hover {
     transform: translateY(-5px);
     background: #fff;
     box-shadow: 0 14px 30px rgba(47, 69, 99, 0.10);
+}
+
+.application-item:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
 }
 
 .application-icon {
@@ -373,10 +407,11 @@ button {
 }
 
 .application-name {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 13px;
     font-weight: 700;
     color: #3a4b61;
+    text-decoration: none;
 }
 
 .application-description {
@@ -384,6 +419,7 @@ button {
     font-size: 10px;
     color: #91a0b1;
     text-align: center;
+    text-decoration: none;
 }
 
 /* Information Panel */
@@ -500,6 +536,7 @@ button {
         font-size: 9px;
     }
 
+    .date-info,
     .system-status,
     .header-divider,
     .user-info {
