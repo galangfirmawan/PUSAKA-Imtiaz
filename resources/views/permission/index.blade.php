@@ -56,7 +56,7 @@
                 </a>
 
                 {{-- Permission Management --}}
-                <a href="#" class="permission-card">
+                <a href="{{ route('permissions.items.index') }}" class="permission-card">
                     <div class="permission-card-icon permission-icon">
                         <span class="material-symbols-rounded">verified_user</span>
                     </div>
@@ -76,7 +76,7 @@
                 </a>
 
                 {{-- Role Assignment --}}
-                <a href="#" class="permission-card">
+                <a href="{{ route('permissions.assignments.index') }}" class="permission-card">
                     <div class="permission-card-icon assignment-icon">
                         <span class="material-symbols-rounded">assignment_ind</span>
                     </div>

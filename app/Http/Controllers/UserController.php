@@ -75,7 +75,7 @@ class UserController extends Controller
             ],
 
             'birth_date' => ['nullable', 'date', 'before_or_equal:today'],
-            'gender' => ['nullable', 'in:L,P'],
+            'gender' => ['nullable', Rule::in(['L', 'P'])],
 
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
@@ -85,7 +85,8 @@ class UserController extends Controller
                 'required',
                 'integer',
                 'distinct',
-                'exists:applications,id',
+                Rule::exists('applications', 'id')
+                    ->where('status', 'active'),
             ],
 
             'roles' => ['required', 'array', 'min:1'],
@@ -104,23 +105,12 @@ class UserController extends Controller
             'password.min' => 'Password minimal 8 karakter.',
             'password.confirmed' => 'Konfirmasi password tidak sesuai.',
             'applications.required' => 'Pilih minimal satu aplikasi.',
+            'applications.*.exists' => 'Aplikasi tidak tersedia atau tidak aktif.',
             'roles.required' => 'Pilih minimal satu role.',
+            'roles.*.exists' => 'Role yang dipilih tidak ditemukan.',
         ]);
 
-        // Memastikan aplikasi yang dipilih masih aktif
-        $applications = Application::whereIn('id', $validated['applications'])
-            ->where('status', 'active')
-            ->get();
-
-        if ($applications->count() !== count($validated['applications'])) {
-            return back()
-                ->withErrors([
-                    'applications' => 'Terdapat aplikasi yang tidak tersedia.',
-                ])
-                ->withInput();
-        }
-
-        // Memastikan role sesuai dengan aplikasi yang dipilih
+        // Memastikan Role sesuai dengan aplikasi yang dipilih
         $roles = Role::whereIn('id', $validated['roles'])
             ->whereIn('application_id', $validated['applications'])
             ->get();
@@ -133,9 +123,9 @@ class UserController extends Controller
                 ->withInput();
         }
 
-        // Memastikan setiap aplikasi memiliki minimal satu role
+        // Memastikan setiap aplikasi memiliki minimal satu Role
         foreach ($validated['applications'] as $applicationId) {
-            if (!$roles->contains('application_id', $applicationId)) {
+            if (! $roles->contains('application_id', $applicationId)) {
                 return back()
                     ->withErrors([
                         'roles' => 'Setiap aplikasi harus memiliki minimal satu role.',
@@ -144,8 +134,8 @@ class UserController extends Controller
             }
         }
 
-        // Menyimpan identitas, akun, aplikasi, dan role
-        DB::transaction(function () use ($validated) {
+        // Menyimpan identitas, akun, aplikasi, dan Role
+        DB::transaction(function () use ($validated, $roles) {
             $person = Person::create([
                 'full_name' => $validated['full_name'],
                 'identity_number' => $validated['identity_number'] ?? null,
@@ -162,7 +152,7 @@ class UserController extends Controller
             ]);
 
             $user->applications()->sync($validated['applications']);
-            $user->roles()->sync($validated['roles']);
+            $user->roles()->sync($roles->pluck('id')->all());
         });
 
         return redirect()
@@ -209,7 +199,7 @@ class UserController extends Controller
     {
         $person = $user->person;
 
-        if (!$person) {
+        if (! $person) {
             return back()
                 ->withInput()
                 ->withErrors([
@@ -270,7 +260,7 @@ class UserController extends Controller
             'roles.required' => 'Pilih minimal satu role.',
         ]);
 
-        // Memeriksa aplikasi yang dipilih
+        // Mengambil aplikasi yang dipilih
         $selectedApplications = Application::whereIn(
             'id',
             $validated['applications']
@@ -284,7 +274,7 @@ class UserController extends Controller
         foreach ($selectedApplications as $application) {
             if (
                 $application->status !== 'active' &&
-                !in_array($application->id, $currentApplicationIds)
+                ! in_array($application->id, $currentApplicationIds)
             ) {
                 return back()
                     ->withInput()
@@ -294,15 +284,23 @@ class UserController extends Controller
             }
         }
 
-        // Memeriksa role yang dipilih
+        // Mengambil Role yang dipilih
         $selectedRoles = Role::whereIn(
             'id',
             $validated['roles']
         )->get();
 
-        // Memastikan role berasal dari aplikasi yang dipilih
+        // Memastikan seluruh Role berasal dari aplikasi yang dipilih
+        if ($selectedRoles->count() !== count($validated['roles'])) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'roles' => 'Role yang dipilih tidak valid.',
+                ]);
+        }
+
         foreach ($selectedRoles as $role) {
-            if (!in_array($role->application_id, $validated['applications'])) {
+            if (! in_array($role->application_id, $validated['applications'])) {
                 return back()
                     ->withInput()
                     ->withErrors([
@@ -311,7 +309,7 @@ class UserController extends Controller
             }
         }
 
-        // Memastikan setiap aplikasi memiliki minimal satu role
+        // Memastikan setiap aplikasi memiliki minimal satu Role
         foreach ($validated['applications'] as $applicationId) {
             $roleCount = $selectedRoles
                 ->where('application_id', $applicationId)
@@ -326,7 +324,7 @@ class UserController extends Controller
             }
         }
 
-        // Memperbarui identitas, akun, aplikasi, dan role
+        // Memperbarui identitas, akun, aplikasi, dan Role
         DB::transaction(function () use ($validated, $user, $person) {
             $person->update([
                 'full_name' => $validated['full_name'],
@@ -341,7 +339,7 @@ class UserController extends Controller
                 'status' => $validated['status'],
             ];
 
-            if (!empty($validated['password'])) {
+            if (! empty($validated['password'])) {
                 $userData['password'] = $validated['password'];
             }
 
@@ -360,7 +358,7 @@ class UserController extends Controller
     public function destroy(User $user)
     {
         // Hanya Administrator PUSAKA yang dapat menghapus akun
-        if (!$this->isAdministrator()) {
+        if (! $this->isAdministrator()) {
             abort(403, 'Hanya Administrator PUSAKA yang dapat menghapus akun pengguna.');
         }
 
